@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "office_preview": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/dist/server.mjs"]
+    }
+  }
+}

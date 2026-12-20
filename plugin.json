@@ -1,0 +1,12 @@
+{
+  "name": "office-preview",
+  "displayName": "Office Preview",
+  "description": "Preview PowerPoint (.pptx), Word (.docx), and Excel (.xlsx, .xls) files directly in the Antigravity side panel, with large-file support (>10 MiB) and one-click open or PDF export via native macOS apps.",
+  "version": "1.1.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Preview a PowerPoint, Word, or Excel file in the side panel",
+    "Open a large (>10 MiB) .pptx presentation in Office Preview",
+    "Convert a complex .pptx deck to PDF for pixel-perfect viewing"
+  ]
+}

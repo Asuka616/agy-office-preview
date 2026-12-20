@@ -1,0 +1,23 @@
+{
+  "name": "antigravity-office-preview",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "latest",
+    "@modelcontextprotocol/sdk": "latest",
+    "docx-preview": "^0.4.1",
+    "jszip": "^3.10.2",
+    "pptx-preview": "^1.0.7",
+    "xlsx": "^0.18.5",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.8.0"
+  }
+}
