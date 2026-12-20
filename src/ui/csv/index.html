@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rainbow CSV Viewer</title>
+    <style>
+      /*__INLINE_CSS__*/
+    </style>
+  </head>
+  <body>
+    <div id="app" class="rcsv-root">
+      <div id="toolbar" class="rcsv-bar hidden">
+        <div class="rcsv-bar-row">
+          <div class="rcsv-group">
+            <div class="rcsv-seg" id="mode-seg">
+              <button type="button" class="rcsv-btn" data-mode="table" title="彩虹表格视图（冻结表头、排序筛选、分列着色）">🌈 表格</button>
+              <button type="button" class="rcsv-btn" data-mode="rainbow-text" title="经典 Rainbow CSV 彩色等宽文本视图">🌈 文本</button>
+              <button type="button" class="rcsv-btn" data-mode="raw-text" title="原始纯文本视图">原始文本</button>
+            </div>
+            <div class="rcsv-seg" id="num-seg">
+              <button type="button" class="rcsv-btn" data-num="raw" title="保持原始数值文本">原始</button>
+              <button type="button" class="rcsv-btn" data-num="f2" title="浮点保留 2 位小数，整数加千分位">.2f</button>
+              <button type="button" class="rcsv-btn" data-num="f4" title="浮点保留 4 位小数，整数加千分位">.4f</button>
+              <button type="button" class="rcsv-btn" data-num="pct" title="比率浮点智能转百分比（如 41.63%），悬停看原值">%</button>
+            </div>
+          </div>
+          <div class="rcsv-group">
+            <button type="button" class="rcsv-btn rcsv-btn-outline" id="btn-freeze" title="冻结第一列（横向滚动时固定）">📌 首列</button>
+            <button type="button" class="rcsv-btn rcsv-btn-outline" id="btn-align" title="彩虹文本模式按列宽等宽对齐">对齐</button>
+            <button type="button" class="rcsv-btn rcsv-btn-outline" id="btn-copy-csv" title="复制当前筛选结果（CSV）">复制</button>
+            <button type="button" class="rcsv-btn rcsv-btn-outline" id="btn-open-ext" title="在系统默认应用打开">打开</button>
+            <button type="button" class="rcsv-btn rcsv-btn-outline" id="btn-finder" title="在访达中显示">访达</button>
+          </div>
+        </div>
+        <div class="rcsv-bar-row" id="toolbar-row2">
+          <input id="search-input" class="rcsv-search" type="search" placeholder="🔍 筛选行，或 列名:值 (如 term:60)" />
+          <span id="hover-badge" class="rcsv-col-indicator hidden"></span>
+          <div class="rcsv-group">
+            <span id="count-pill" class="rcsv-pill">0 行 · 0 列</span>
+            <button type="button" class="rcsv-btn rcsv-btn-outline" id="btn-prev" title="上一页">‹</button>
+            <span id="page-pill" class="rcsv-pill">1 / 1</span>
+            <button type="button" class="rcsv-btn rcsv-btn-outline" id="btn-next" title="下一页">›</button>
+          </div>
+        </div>
+      </div>
+
+      <main id="stage" class="rcsv-stage">
+        <div class="rcsv-center">
+          <div class="rcsv-spinner"></div>
+          <div class="rcsv-state-title">正在连接 Antigravity…</div>
+        </div>
+      </main>
+
+      <div id="toast" class="rcsv-toast"></div>
+    </div>
+
+    <script>
+      /*__INLINE_JS__*/
+    </script>
+  </body>
+</html>

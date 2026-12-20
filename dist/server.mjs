@@ -3262,8 +3262,8 @@ var require_utils = __commonJS({
       }
       return ind;
     }
-    function removeDotSegments(path3) {
-      let input2 = path3;
+    function removeDotSegments(path4) {
+      let input2 = path4;
       const output2 = [];
       let nextSlash = -1;
       let len = 0;
@@ -3337,11 +3337,11 @@ var require_utils = __commonJS({
       }
       return output2.join("");
     }
-    function removeDotSegmentsRelative(path3) {
-      if (path3 === "" || path3[0] === "/") {
-        return removeDotSegments(path3);
+    function removeDotSegmentsRelative(path4) {
+      if (path4 === "" || path4[0] === "/") {
+        return removeDotSegments(path4);
       }
-      const segments = path3.split("/");
+      const segments = path4.split("/");
       const last = segments.length - 1;
       const output2 = [];
       let trailingDirectory = false;
@@ -3704,8 +3704,8 @@ var require_schemes = __commonJS({
       }
       if (wsComponent.resourceName) {
         const queryIndex = wsComponent.resourceName.indexOf("?");
-        const path3 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
-        wsComponent.path = path3 && path3 !== "/" ? path3 : void 0;
+        const path4 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
+        wsComponent.path = path4 && path4 !== "/" ? path4 : void 0;
         wsComponent.query = queryIndex === -1 ? void 0 : wsComponent.resourceName.slice(queryIndex + 1);
         wsComponent.resourceName = void 0;
       }
@@ -7242,12 +7242,12 @@ var require_dist = __commonJS({
         throw new Error(`Unknown format "${name}"`);
       return f;
     };
-    function addFormats(ajv, list, fs3, exportName) {
+    function addFormats(ajv, list, fs4, exportName) {
       var _a3;
       var _b;
       (_a3 = (_b = ajv.opts.code).formats) !== null && _a3 !== void 0 ? _a3 : _b.formats = (0, codegen_1._)`require("ajv-formats/dist/formats").${exportName}`;
       for (const f of list)
-        ajv.addFormat(f, fs3[f]);
+        ajv.addFormat(f, fs4[f]);
     }
     module.exports = exports = formatsPlugin;
     Object.defineProperty(exports, "__esModule", { value: true });
@@ -7256,9 +7256,10 @@ var require_dist = __commonJS({
 });
 
 // src/server.ts
-import fs2 from "node:fs";
-import fsp2 from "node:fs/promises";
-import path2 from "node:path";
+import fs3 from "node:fs";
+import fsp3 from "node:fs/promises";
+import os3 from "node:os";
+import path3 from "node:path";
 import { fileURLToPath } from "node:url";
 
 // node_modules/zod/v3/helpers/util.js
@@ -7635,8 +7636,8 @@ function getErrorMap() {
 
 // node_modules/zod/v3/helpers/parseUtil.js
 var makeIssue = (params) => {
-  const { data, path: path3, errorMaps, issueData } = params;
-  const fullPath = [...path3, ...issueData.path || []];
+  const { data, path: path4, errorMaps, issueData } = params;
+  const fullPath = [...path4, ...issueData.path || []];
   const fullIssue = {
     ...issueData,
     path: fullPath
@@ -7751,11 +7752,11 @@ var errorUtil;
 
 // node_modules/zod/v3/types.js
 var ParseInputLazyPath = class {
-  constructor(parent, value, path3, key) {
+  constructor(parent, value, path4, key) {
     this._cachedPath = [];
     this.parent = parent;
     this.data = value;
-    this._path = path3;
+    this._path = path4;
     this._key = key;
   }
   get path() {
@@ -11710,10 +11711,10 @@ function mergeDefs(...defs) {
 function cloneDef(schema) {
   return mergeDefs(schema._zod.def);
 }
-function getElementAtPath(obj, path3) {
-  if (!path3)
+function getElementAtPath(obj, path4) {
+  if (!path4)
     return obj;
-  return path3.reduce((acc, key) => acc?.[key], obj);
+  return path4.reduce((acc, key) => acc?.[key], obj);
 }
 function promiseAllObject(promisesObj) {
   const keys = Object.keys(promisesObj);
@@ -12053,11 +12054,11 @@ function explicitlyAborted(x, startIndex = 0) {
   }
   return false;
 }
-function prefixIssues(path3, issues) {
+function prefixIssues(path4, issues) {
   return issues.map((iss) => {
     var _a3;
     (_a3 = iss).path ?? (_a3.path = []);
-    iss.path.unshift(path3);
+    iss.path.unshift(path4);
     return iss;
   });
 }
@@ -12519,16 +12520,16 @@ function flattenError(error62, mapper = (issue2) => issue2.message) {
 }
 function formatError(error62, mapper = (issue2) => issue2.message) {
   const fieldErrors = { _errors: [] };
-  const processError = (error63, path3 = []) => {
+  const processError = (error63, path4 = []) => {
     for (const issue2 of error63.issues) {
       if (issue2.code === "invalid_union" && issue2.errors.length) {
-        issue2.errors.map((issues) => processError({ issues }, [...path3, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path4, ...issue2.path]));
       } else if (issue2.code === "invalid_key") {
-        processError({ issues: issue2.issues }, [...path3, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path4, ...issue2.path]);
       } else if (issue2.code === "invalid_element") {
-        processError({ issues: issue2.issues }, [...path3, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path4, ...issue2.path]);
       } else {
-        const fullpath = [...path3, ...issue2.path];
+        const fullpath = [...path4, ...issue2.path];
         if (fullpath.length === 0) {
           fieldErrors._errors.push(mapper(issue2));
         } else {
@@ -12567,17 +12568,17 @@ function formatError(error62, mapper = (issue2) => issue2.message) {
 }
 function treeifyError(error62, mapper = (issue2) => issue2.message) {
   const result = { errors: [] };
-  const processError = (error63, path3 = []) => {
+  const processError = (error63, path4 = []) => {
     var _a3;
     for (const issue2 of error63.issues) {
       if (issue2.code === "invalid_union" && issue2.errors.length) {
-        issue2.errors.map((issues) => processError({ issues }, [...path3, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path4, ...issue2.path]));
       } else if (issue2.code === "invalid_key") {
-        processError({ issues: issue2.issues }, [...path3, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path4, ...issue2.path]);
       } else if (issue2.code === "invalid_element") {
-        processError({ issues: issue2.issues }, [...path3, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path4, ...issue2.path]);
       } else {
-        const fullpath = [...path3, ...issue2.path];
+        const fullpath = [...path4, ...issue2.path];
         if (fullpath.length === 0) {
           result.errors.push(mapper(issue2));
           continue;
@@ -12616,8 +12617,8 @@ function treeifyError(error62, mapper = (issue2) => issue2.message) {
 }
 function toDotPath(_path) {
   const segs = [];
-  const path3 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
-  for (const seg of path3) {
+  const path4 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
+  for (const seg of path4) {
     if (typeof seg === "number")
       segs.push(`[${seg}]`);
     else if (typeof seg === "symbol")
@@ -28168,11 +28169,11 @@ function normalizeObjectSchema(schema) {
   }
   return void 0;
 }
-function getDotPath(path3) {
-  if (path3.length === 0) {
+function getDotPath(path4) {
+  if (path4.length === 0) {
     return "object root";
   }
-  return path3.reduce((acc, seg, index) => {
+  return path4.reduce((acc, seg, index) => {
     if (index === 0) {
       return String(seg);
     }
@@ -30399,13 +30400,13 @@ function resolveRef(ref, ctx) {
   if (!ref.startsWith("#")) {
     throw new Error("External $ref is not supported, only local refs (#/...) are allowed");
   }
-  const path3 = ref.slice(1).split("/").filter(Boolean);
-  if (path3.length === 0) {
+  const path4 = ref.slice(1).split("/").filter(Boolean);
+  if (path4.length === 0) {
     return ctx.rootSchema;
   }
   const defsKey = ctx.version === "draft-2020-12" ? "$defs" : "definitions";
-  if (path3[0] === defsKey) {
-    const key = path3[1] === void 0 ? void 0 : decodeJSONPointerSegment(path3[1]);
+  if (path4[0] === defsKey) {
+    const key = path4[1] === void 0 ? void 0 : decodeJSONPointerSegment(path4[1]);
     if (!key || !ctx.defs[key]) {
       throw new Error(`Reference not found: ${ref}`);
     }
@@ -37059,21 +37060,307 @@ end run
   };
 }
 
-// src/server.ts
-var __dirname = path2.dirname(fileURLToPath(import.meta.url));
-var APP_URI = "ui://office-preview/viewer.html";
+// src/csv-helpers.ts
+import { execFile as execFile2 } from "node:child_process";
+import fs2 from "node:fs";
+import fsp2 from "node:fs/promises";
+import os2 from "node:os";
+import path2 from "node:path";
+import { promisify as promisify2 } from "node:util";
+var execFileAsync2 = promisify2(execFile2);
+var ALLOWED_EXTS = /* @__PURE__ */ new Set([".csv", ".tsv", ".tab"]);
+var MAX_PREVIEW_BYTES = 16 * 1024 * 1024;
 var MAX_CHUNK_BYTES = 512 * 1024;
+var SENSITIVE_SEGMENTS = /* @__PURE__ */ new Set([".ssh", ".aws", ".gnupg", ".kube", ".npmrc", ".netrc"]);
+var DEFAULT_PREFS = {
+  mode: "table",
+  numMode: "raw",
+  freezeFirst: true,
+  alignText: true
+};
+function resolveUserPath2(rawPath) {
+  let cleaned = String(rawPath || "").trim();
+  if (cleaned.startsWith("file://")) {
+    try {
+      cleaned = decodeURIComponent(new URL(cleaned).pathname);
+    } catch {
+      cleaned = cleaned.replace(/^file:\/\//, "");
+    }
+  }
+  if (cleaned.startsWith('"') && cleaned.endsWith('"') || cleaned.startsWith("'") && cleaned.endsWith("'")) {
+    cleaned = cleaned.slice(1, -1);
+  }
+  if (cleaned === "~") return os2.homedir();
+  if (cleaned.startsWith("~/")) return path2.join(os2.homedir(), cleaned.slice(2));
+  return path2.resolve(cleaned);
+}
+function validateCsvPath(rawPath) {
+  if (typeof rawPath !== "string") return { ok: false, error: "invalid-path" };
+  const resolvedInput = resolveUserPath2(rawPath);
+  if (!resolvedInput || resolvedInput.includes("\0")) {
+    return { ok: false, error: "invalid-path" };
+  }
+  const ext = path2.extname(resolvedInput).toLowerCase();
+  if (!ALLOWED_EXTS.has(ext)) {
+    return { ok: false, error: `unsupported-extension (${ext || "none"})` };
+  }
+  let resolved;
+  try {
+    resolved = fs2.realpathSync(resolvedInput);
+  } catch {
+    return { ok: false, error: "not-found" };
+  }
+  const realExt = path2.extname(resolved).toLowerCase();
+  if (!ALLOWED_EXTS.has(realExt)) {
+    return { ok: false, error: `unsupported-extension (${realExt || "none"})` };
+  }
+  const segments = resolved.split(/[\\/]+/).filter(Boolean).map((s) => s.toLowerCase());
+  for (const seg of segments) {
+    if (SENSITIVE_SEGMENTS.has(seg)) {
+      return { ok: false, error: "forbidden-path" };
+    }
+  }
+  const blockedPrefix = path2.join(os2.homedir(), "Library", "Keychains").toLowerCase();
+  if (resolved.toLowerCase().startsWith(blockedPrefix)) {
+    return { ok: false, error: "forbidden-path" };
+  }
+  return { ok: true, resolved };
+}
+async function statCsvFile(rawPath) {
+  const cleaned = resolveUserPath2(rawPath);
+  const name = path2.basename(cleaned);
+  const ext = path2.extname(cleaned).toLowerCase();
+  const check2 = validateCsvPath(cleaned);
+  if (!check2.ok) {
+    return {
+      exists: false,
+      allowed: false,
+      error: check2.error,
+      path: cleaned,
+      name,
+      ext,
+      size: 0,
+      mtimeMs: 0
+    };
+  }
+  try {
+    const st = await fsp2.stat(check2.resolved);
+    if (!st.isFile()) {
+      return {
+        exists: false,
+        allowed: false,
+        error: "not-a-file",
+        path: check2.resolved,
+        name: path2.basename(check2.resolved),
+        ext: path2.extname(check2.resolved).toLowerCase(),
+        size: 0,
+        mtimeMs: 0
+      };
+    }
+    return {
+      exists: true,
+      allowed: true,
+      path: check2.resolved,
+      name: path2.basename(check2.resolved),
+      ext: path2.extname(check2.resolved).toLowerCase(),
+      size: st.size,
+      mtimeMs: st.mtimeMs
+    };
+  } catch {
+    return {
+      exists: false,
+      allowed: false,
+      error: "stat-failed",
+      path: check2.resolved,
+      name: path2.basename(check2.resolved),
+      ext: path2.extname(check2.resolved).toLowerCase(),
+      size: 0,
+      mtimeMs: 0
+    };
+  }
+}
+async function readCsvChunk(rawPath, offset, length) {
+  const info = await statCsvFile(rawPath);
+  if (!info.exists || !info.allowed) {
+    return { ok: false, error: info.error ?? "not-found" };
+  }
+  const effectiveLimit = Math.min(info.size, MAX_PREVIEW_BYTES);
+  const truncated = info.size > MAX_PREVIEW_BYTES;
+  const safeOffset = Math.max(0, Math.min(offset, effectiveLimit));
+  const readLen = Math.min(length, MAX_CHUNK_BYTES, Math.max(0, effectiveLimit - safeOffset));
+  const buf = Buffer.alloc(readLen);
+  const fh = await fsp2.open(info.path, "r");
+  try {
+    const { bytesRead } = await fh.read(buf, 0, readLen, safeOffset);
+    const slice = bytesRead === readLen ? buf : buf.subarray(0, bytesRead);
+    const eof = safeOffset + bytesRead >= effectiveLimit;
+    return {
+      ok: true,
+      chunkBase64: slice.toString("base64"),
+      offset: safeOffset,
+      bytesRead,
+      totalSize: info.size,
+      effectiveLimit,
+      truncated,
+      eof
+    };
+  } finally {
+    await fh.close();
+  }
+}
+function escapeMdfindString2(str) {
+  return str.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+}
+async function locateCsvFilesByName(fileName, expectedSize) {
+  const safeBase = path2.basename(fileName.trim());
+  if (!safeBase || process.platform !== "darwin") return [];
+  try {
+    const query = `kMDItemFSName == '${escapeMdfindString2(safeBase)}'`;
+    const { stdout } = await execFileAsync2("/usr/bin/mdfind", [query], {
+      timeout: 5e3,
+      maxBuffer: 2 * 1024 * 1024
+    });
+    const lines = stdout.split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 40);
+    const results = [];
+    for (const filePath of lines) {
+      if (filePath.includes("/.Trash/") || filePath.includes("/Library/Caches/")) continue;
+      const check2 = validateCsvPath(filePath);
+      if (!check2.ok) continue;
+      try {
+        const st = await fsp2.stat(check2.resolved);
+        if (!st.isFile()) continue;
+        results.push({
+          path: check2.resolved,
+          name: path2.basename(check2.resolved),
+          dir: path2.dirname(check2.resolved),
+          size: st.size,
+          mtimeMs: st.mtimeMs,
+          exactSizeMatch: typeof expectedSize === "number" && expectedSize > 0 && st.size === expectedSize
+        });
+      } catch {
+      }
+    }
+    results.sort((a, b) => {
+      if (a.exactSizeMatch !== b.exactSizeMatch) return a.exactSizeMatch ? -1 : 1;
+      return b.mtimeMs - a.mtimeMs;
+    });
+    return results.slice(0, 12);
+  } catch {
+    return [];
+  }
+}
+async function findRecentCsvFiles(limit = 15) {
+  if (process.platform !== "darwin") return [];
+  const home = os2.homedir();
+  const query = "(kMDItemFSName == '*.csv'c || kMDItemFSName == '*.tsv'c || kMDItemFSName == '*.tab'c)";
+  try {
+    const { stdout } = await execFileAsync2("/usr/bin/mdfind", ["-onlyin", home, query], {
+      timeout: 5e3,
+      maxBuffer: 4 * 1024 * 1024
+    });
+    const candidates = stdout.split("\n").map((l) => l.trim()).filter(
+      (p) => p && !p.includes("/Library/") && !p.includes("/node_modules/") && !p.includes("/.Trash/") && !p.includes("/.git/")
+    ).slice(0, 150);
+    const results = [];
+    await Promise.all(
+      candidates.map(async (filePath) => {
+        const check2 = validateCsvPath(filePath);
+        if (!check2.ok) return;
+        try {
+          const st = await fsp2.stat(check2.resolved);
+          if (!st.isFile()) return;
+          results.push({
+            path: check2.resolved,
+            name: path2.basename(check2.resolved),
+            dir: path2.dirname(check2.resolved),
+            size: st.size,
+            mtimeMs: st.mtimeMs,
+            exactSizeMatch: false
+          });
+        } catch {
+        }
+      })
+    );
+    results.sort((a, b) => b.mtimeMs - a.mtimeMs);
+    return results.slice(0, limit);
+  } catch {
+    return [];
+  }
+}
+async function openExternalCsv(rawPath, revealInFinder = false) {
+  const info = await statCsvFile(rawPath);
+  if (!info.exists || !info.allowed) {
+    return { ok: false, message: `Cannot open file: ${info.error ?? info.path}` };
+  }
+  if (process.platform !== "darwin") {
+    return { ok: false, message: "External open helper currently supports macOS only." };
+  }
+  if (revealInFinder) {
+    await execFileAsync2("/usr/bin/open", ["-R", info.path], { timeout: 5e3 });
+    return { ok: true, message: `\u5DF2\u5728\u8BBF\u8FBE\u4E2D\u663E\u793A ${info.name}` };
+  }
+  await execFileAsync2("/usr/bin/open", [info.path], { timeout: 8e3 });
+  return { ok: true, message: `\u5DF2\u4F7F\u7528\u7CFB\u7EDF\u9ED8\u8BA4\u5E94\u7528\u6253\u5F00 ${info.name}` };
+}
+function sanitizePrefs(raw) {
+  const p = raw && typeof raw === "object" ? raw : {};
+  return {
+    mode: p.mode === "table" || p.mode === "rainbow-text" || p.mode === "raw-text" ? p.mode : DEFAULT_PREFS.mode,
+    numMode: p.numMode === "raw" || p.numMode === "f2" || p.numMode === "f4" || p.numMode === "pct" ? p.numMode : DEFAULT_PREFS.numMode,
+    freezeFirst: typeof p.freezeFirst === "boolean" ? p.freezeFirst : DEFAULT_PREFS.freezeFirst,
+    alignText: typeof p.alignText === "boolean" ? p.alignText : DEFAULT_PREFS.alignText
+  };
+}
+async function loadPrefsFromDisk(dataDir) {
+  try {
+    const raw = await fsp2.readFile(path2.join(dataDir, "prefs.json"), "utf8");
+    return sanitizePrefs(JSON.parse(raw));
+  } catch {
+    return { ...DEFAULT_PREFS };
+  }
+}
+async function savePrefsToDisk(dataDir, prefs) {
+  const clean = sanitizePrefs(prefs);
+  try {
+    await fsp2.mkdir(dataDir, { recursive: true });
+    await fsp2.writeFile(path2.join(dataDir, "prefs.json"), JSON.stringify(clean, null, 2) + "\n", "utf8");
+  } catch {
+  }
+  return clean;
+}
+
+// src/server.ts
+var __dirname = path3.dirname(fileURLToPath(import.meta.url));
+var APP_URI = "ui://office-preview/viewer.html";
+var CSV_APP_URI = "ui://office-preview/csv-viewer.html";
+var MAX_CHUNK_BYTES2 = 512 * 1024;
 var MAX_LOCAL_FILE_BYTES = 100 * 1024 * 1024;
+function parseDataDir() {
+  for (const arg of process.argv.slice(2)) {
+    if (arg.startsWith("--data-dir=")) {
+      const val = arg.slice("--data-dir=".length).trim();
+      if (val) return val;
+    }
+  }
+  return path3.join(os3.tmpdir(), "antigravity-office-preview-data");
+}
+var DATA_DIR = parseDataDir();
 function getViewerHtmlPath() {
   if (process.env.OFFICE_PREVIEW_HTML) {
     return process.env.OFFICE_PREVIEW_HTML;
   }
-  return path2.resolve(__dirname, "viewer.html");
+  return path3.resolve(__dirname, "viewer.html");
+}
+function getCsvViewerHtmlPath() {
+  if (process.env.RAINBOW_CSV_HTML) {
+    return process.env.RAINBOW_CSV_HTML;
+  }
+  return path3.resolve(__dirname, "csv-viewer.html");
 }
 var server = new McpServer(
   {
     name: "office-preview",
-    version: "1.1.0"
+    version: "1.2.0"
   },
   {
     capabilities: {
@@ -37095,11 +37382,40 @@ G(
   },
   async () => {
     const htmlPath = getViewerHtmlPath();
-    const html = await fsp2.readFile(htmlPath, "utf8");
+    const html = await fsp3.readFile(htmlPath, "utf8");
     return {
       contents: [
         {
           uri: APP_URI,
+          mimeType: L,
+          text: html,
+          _meta: {
+            ui: {
+              prefersBorder: false
+            }
+          }
+        }
+      ]
+    };
+  }
+);
+G(
+  server,
+  "Rainbow CSV Viewer UI",
+  CSV_APP_URI,
+  {
+    _meta: {
+      ui: {
+        prefersBorder: false
+      }
+    }
+  },
+  async () => {
+    const html = await fsp3.readFile(getCsvViewerHtmlPath(), "utf8");
+    return {
+      contents: [
+        {
+          uri: CSV_APP_URI,
           mimeType: L,
           text: html,
           _meta: {
@@ -37268,7 +37584,7 @@ j(
     inputSchema: external_exports.object({
       filePath: external_exports.string(),
       offset: external_exports.number().int().min(0).default(0),
-      length: external_exports.number().int().min(1).max(MAX_CHUNK_BYTES).default(MAX_CHUNK_BYTES)
+      length: external_exports.number().int().min(1).max(MAX_CHUNK_BYTES2).default(MAX_CHUNK_BYTES2)
     }),
     _meta: {
       ui: { visibility: ["app"] }
@@ -37304,9 +37620,9 @@ j(
         ]
       };
     }
-    const readLen = Math.min(length, MAX_CHUNK_BYTES, Math.max(0, info.size - offset));
+    const readLen = Math.min(length, MAX_CHUNK_BYTES2, Math.max(0, info.size - offset));
     const buf = Buffer.alloc(readLen);
-    const fh = await fsp2.open(resolved, "r");
+    const fh = await fsp3.open(resolved, "r");
     try {
       const { bytesRead } = await fh.read(buf, 0, readLen, offset);
       const slice = bytesRead === readLen ? buf : buf.subarray(0, bytesRead);
@@ -37422,9 +37738,254 @@ j(
     };
   }
 );
+j(
+  server,
+  "view_csv_file",
+  {
+    title: "Rainbow CSV Viewer",
+    description: "Native Antigravity custom file viewer for .csv, .tsv, and .tab files.",
+    inputSchema: external_exports.object({
+      file: external_exports.object({
+        name: external_exports.string(),
+        resourceUri: external_exports.string()
+      }).optional()
+    }),
+    _meta: {
+      ui: {
+        resourceUri: CSV_APP_URI
+      },
+      "com.google.antigravity/ui": {
+        entrypoints: [
+          {
+            type: "file",
+            title: "Rainbow CSV Viewer",
+            extensions: [".csv", ".tsv", ".tab"]
+          }
+        ]
+      }
+    }
+  },
+  async (args) => {
+    const file2 = args.file;
+    const prefs = await loadPrefsFromDisk(DATA_DIR);
+    return {
+      content: [
+        {
+          type: "text",
+          text: file2 ? `Opened ${file2.name} in Rainbow CSV Viewer.` : "Rainbow CSV Viewer ready."
+        }
+      ],
+      structuredContent: {
+        mode: file2 ? "file" : "picker",
+        file: file2 ?? null,
+        prefs
+      }
+    };
+  }
+);
+j(
+  server,
+  "open_rainbow_csv",
+  {
+    title: "Rainbow CSV Viewer",
+    description: "Open a local CSV/TSV file in Rainbow CSV Viewer (accessible from Overview > Plugins or the side panel + menu).",
+    inputSchema: external_exports.object({
+      filePath: external_exports.string().optional()
+    }),
+    _meta: {
+      ui: {
+        resourceUri: CSV_APP_URI,
+        visibility: ["app"]
+      },
+      "com.google.antigravity/ui": {
+        entrypoints: [
+          {
+            type: "aux_pane",
+            title: "Rainbow CSV Viewer",
+            hideFloatingComposer: true
+          }
+        ]
+      }
+    }
+  },
+  async (args) => {
+    const prefs = await loadPrefsFromDisk(DATA_DIR);
+    if (args.filePath && args.filePath.trim()) {
+      const info = await statCsvFile(args.filePath);
+      if (!info.exists || !info.allowed) {
+        return {
+          content: [{ type: "text", text: `Cannot open CSV: ${info.error ?? info.path}` }],
+          structuredContent: {
+            mode: "error",
+            error: `Cannot open file (${info.error ?? "not-found"}): ${info.path}`,
+            prefs
+          }
+        };
+      }
+      return {
+        content: [{ type: "text", text: `Opened ${info.name} in Rainbow CSV Viewer.` }],
+        structuredContent: {
+          mode: "local",
+          fileInfo: info,
+          prefs
+        }
+      };
+    }
+    const recentFiles = await findRecentCsvFiles(15);
+    return {
+      content: [{ type: "text", text: `Rainbow CSV Viewer opened with ${recentFiles.length} recent files.` }],
+      structuredContent: {
+        mode: "picker",
+        recentFiles,
+        prefs
+      }
+    };
+  }
+);
+j(
+  server,
+  "app_stat_csv",
+  {
+    title: "Stat CSV file",
+    description: "App-only helper to inspect local CSV/TSV metadata.",
+    inputSchema: external_exports.object({
+      filePath: external_exports.string()
+    }),
+    _meta: {
+      ui: { visibility: ["app"] }
+    }
+  },
+  async ({ filePath }) => {
+    const info = await statCsvFile(filePath);
+    return {
+      content: [{ type: "text", text: info.exists ? info.path : info.error ?? "not found" }],
+      structuredContent: { ...info }
+    };
+  }
+);
+j(
+  server,
+  "app_read_csv_chunk",
+  {
+    title: "Read CSV chunk",
+    description: "App-only helper to stream local CSV/TSV file bytes in <=512 KiB chunks.",
+    inputSchema: external_exports.object({
+      filePath: external_exports.string(),
+      offset: external_exports.number().int().min(0).default(0),
+      length: external_exports.number().int().min(1).max(MAX_CHUNK_BYTES).default(MAX_CHUNK_BYTES)
+    }),
+    _meta: {
+      ui: { visibility: ["app"] }
+    }
+  },
+  async ({ filePath, offset, length }) => {
+    const res = await readCsvChunk(filePath, offset, length);
+    if (!res.ok) {
+      return {
+        isError: true,
+        content: [{ type: "text", text: res.error }]
+      };
+    }
+    return {
+      content: [{ type: "text", text: `Read ${res.bytesRead} bytes` }],
+      structuredContent: { ...res }
+    };
+  }
+);
+j(
+  server,
+  "app_locate_csv",
+  {
+    title: "Locate CSV file",
+    description: "App-only helper to locate a CSV/TSV file on disk by filename.",
+    inputSchema: external_exports.object({
+      fileName: external_exports.string(),
+      expectedSize: external_exports.number().int().min(0).optional()
+    }),
+    _meta: {
+      ui: { visibility: ["app"] }
+    }
+  },
+  async ({ fileName, expectedSize }) => {
+    const matches = await locateCsvFilesByName(fileName, expectedSize);
+    return {
+      content: [{ type: "text", text: `Found ${matches.length} match(es)` }],
+      structuredContent: { matches }
+    };
+  }
+);
+j(
+  server,
+  "app_recent_csvs",
+  {
+    title: "Recent CSV files",
+    description: "App-only helper to list recently modified CSV/TSV files.",
+    inputSchema: external_exports.object({}),
+    _meta: {
+      ui: { visibility: ["app"] }
+    }
+  },
+  async () => {
+    const recentFiles = await findRecentCsvFiles(15);
+    return {
+      content: [{ type: "text", text: `Found ${recentFiles.length} recent CSV files` }],
+      structuredContent: { recentFiles }
+    };
+  }
+);
+j(
+  server,
+  "app_open_csv_external",
+  {
+    title: "Open CSV externally",
+    description: "App-only helper to open a CSV/TSV file in default app or Finder.",
+    inputSchema: external_exports.object({
+      filePath: external_exports.string(),
+      revealInFinder: external_exports.boolean().optional()
+    }),
+    _meta: {
+      ui: { visibility: ["app"] }
+    }
+  },
+  async ({ filePath, revealInFinder }) => {
+    const res = await openExternalCsv(filePath, Boolean(revealInFinder));
+    return {
+      isError: !res.ok,
+      content: [{ type: "text", text: res.message }],
+      structuredContent: { ...res }
+    };
+  }
+);
+j(
+  server,
+  "app_save_csv_prefs",
+  {
+    title: "Save CSV viewer preferences",
+    description: "App-only helper to persist Rainbow CSV Viewer display preferences.",
+    inputSchema: external_exports.object({
+      mode: external_exports.enum(["table", "rainbow-text", "raw-text"]),
+      numMode: external_exports.enum(["raw", "f2", "f4", "pct"]),
+      freezeFirst: external_exports.boolean(),
+      alignText: external_exports.boolean()
+    }),
+    _meta: {
+      ui: { visibility: ["app"] }
+    }
+  },
+  async (args) => {
+    const saved = await savePrefsToDisk(DATA_DIR, sanitizePrefs(args));
+    return {
+      content: [{ type: "text", text: "Preferences saved" }],
+      structuredContent: { prefs: saved }
+    };
+  }
+);
 async function main() {
-  if (!fs2.existsSync(getViewerHtmlPath())) {
+  if (!fs3.existsSync(getViewerHtmlPath())) {
     console.error(`[office-preview] Warning: viewer HTML not found at ${getViewerHtmlPath()}`);
+  }
+  if (!fs3.existsSync(getCsvViewerHtmlPath())) {
+    console.error(`[office-preview] Warning: CSV viewer HTML not found at ${getCsvViewerHtmlPath()}`);
   }
   const transport = new StdioServerTransport();
   await server.connect(transport);

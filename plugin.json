@@ -1,12 +1,10 @@
 {
   "name": "office-preview",
-  "displayName": "Office Preview",
-  "description": "Preview PowerPoint (.pptx), Word (.docx), and Excel (.xlsx, .xls) files directly in the Antigravity side panel, with large-file support (>10 MiB) and one-click open or PDF export via native macOS apps.",
-  "version": "1.1.0",
+  "displayName": "Office & Rainbow CSV Preview",
+  "description": "Preview PowerPoint (.pptx), Word (.docx), Excel (.xlsx, .xls), and Rainbow CSV/TSV (.csv, .tsv, .tab) files directly in the Antigravity side panel via official MCP Apps, with >10 MiB streaming and macOS native actions.",
+  "version": "1.2.0",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Preview a PowerPoint, Word, or Excel file in the side panel",
-    "Open a large (>10 MiB) .pptx presentation in Office Preview",
-    "Convert a complex .pptx deck to PDF for pixel-perfect viewing"
+    "Click any .pptx, .docx, .xlsx, .xls, .csv, or .tsv file to preview it in the side panel"
   ]
 }

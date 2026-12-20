@@ -9,7 +9,7 @@ const distDir = path.join(rootDir, "dist");
 
 fs.mkdirSync(distDir, { recursive: true });
 
-// 1. Bundle MCP server into dist/server.mjs
+// 1. Bundle unified MCP server into dist/server.mjs
 await esbuild.build({
   entryPoints: [path.join(rootDir, "src/server.ts")],
   bundle: true,
@@ -24,39 +24,54 @@ await esbuild.build({
   sourcemap: false,
 });
 
-// 2. Bundle UI script into memory
-const uiResult = await esbuild.build({
-  entryPoints: [path.join(rootDir, "src/ui/main.ts")],
-  bundle: true,
-  platform: "browser",
-  target: ["es2022", "chrome115"],
-  format: "iife",
-  minify: true,
-  write: false,
-  define: {
-    "process.env.NODE_ENV": '"production"',
-    global: "globalThis",
-  },
-});
+async function buildSingleFileHtml(entryTs, cssPath, htmlPath, outPath) {
+  const uiResult = await esbuild.build({
+    entryPoints: [entryTs],
+    bundle: true,
+    platform: "browser",
+    target: ["es2022", "chrome115"],
+    format: "iife",
+    minify: true,
+    write: false,
+    define: {
+      "process.env.NODE_ENV": '"production"',
+      global: "globalThis",
+    },
+  });
 
-const jsCode = uiResult.outputFiles[0].text;
-const cssCode = fs.readFileSync(path.join(rootDir, "src/ui/styles.css"), "utf8");
-const template = fs.readFileSync(path.join(rootDir, "src/ui/index.html"), "utf8");
+  const jsCode = uiResult.outputFiles[0].text;
+  const cssCode = fs.readFileSync(cssPath, "utf8");
+  const template = fs.readFileSync(htmlPath, "utf8");
 
-// Escape </script> inside bundled JS to avoid breaking inline <script> tag
-const safeJs = jsCode.replace(/<\/script>/gi, "<\\/script>");
-const finalHtml = template
-  .replace("/*__INLINE_CSS__*/", () => cssCode)
-  .replace("/*__INLINE_JS__*/", () => safeJs);
+  const safeJs = jsCode.replace(/<\/script>/gi, "<\\/script>");
+  const finalHtml = template
+    .replace("/*__INLINE_CSS__*/", () => cssCode)
+    .replace("/*__INLINE_JS__*/", () => safeJs);
 
-const outHtmlPath = path.join(distDir, "viewer.html");
-fs.writeFileSync(outHtmlPath, finalHtml, "utf8");
+  fs.writeFileSync(outPath, finalHtml, "utf8");
+  return fs.statSync(outPath).size;
+}
+
+// 2. Bundle Office Preview single-file HTML
+const officeHtmlSize = await buildSingleFileHtml(
+  path.join(rootDir, "src/ui/main.ts"),
+  path.join(rootDir, "src/ui/styles.css"),
+  path.join(rootDir, "src/ui/index.html"),
+  path.join(distDir, "viewer.html"),
+);
+
+// 3. Bundle Rainbow CSV Viewer single-file HTML
+const csvHtmlSize = await buildSingleFileHtml(
+  path.join(rootDir, "src/ui/csv/main.ts"),
+  path.join(rootDir, "src/ui/csv/styles.css"),
+  path.join(rootDir, "src/ui/csv/index.html"),
+  path.join(distDir, "csv-viewer.html"),
+);
 
 const serverSize = fs.statSync(path.join(distDir, "server.mjs")).size;
-const htmlSize = fs.statSync(outHtmlPath).size;
 console.log(
-  `Built dist/server.mjs (${(serverSize / 1024).toFixed(1)} KiB) and dist/viewer.html (${(htmlSize / (1024 * 1024)).toFixed(2)} MiB)`,
+  `Built dist/server.mjs (${(serverSize / 1024).toFixed(1)} KiB), dist/viewer.html (${(officeHtmlSize / (1024 * 1024)).toFixed(2)} MiB), and dist/csv-viewer.html (${(csvHtmlSize / 1024).toFixed(1)} KiB)`,
 );
-if (htmlSize > 9.5 * 1024 * 1024) {
-  console.warn("WARNING: dist/viewer.html is close to Antigravity's 10 MiB resource limit!");
+if (officeHtmlSize > 9.5 * 1024 * 1024 || csvHtmlSize > 9.5 * 1024 * 1024) {
+  console.warn("WARNING: an HTML bundle is close to Antigravity's 10 MiB resource limit!");
 }
